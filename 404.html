@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Page not found — Nerdywork</title>
+    <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Rubik:ital,wght@1,900&family=Space+Grotesk:wght@400;700&family=Space+Mono:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./css/styles.css" />
+  </head>
+  <body>
+    <main class="section">
+      <div class="wrap">
+        <p class="kicker">&gt; 404</p>
+        <h1 class="tagline">This page wandered off the bench.</h1>
+        <p class="lede">The link is dead, but the workshop is still open.</p>
+        <p><a class="btn btn-orange" id="home-link" href="./">Back to Nerdywork</a></p>
+      </div>
+    </main>
+    <script>
+      (function () {
+        var path = location.pathname;
+        var root = path.indexOf("/nerdywork-site") === 0 ? "/nerdywork-site/" : "./";
+        var home = document.getElementById("home-link");
+        if (home) home.setAttribute("href", root);
+        document.querySelectorAll('link[rel="stylesheet"], link[rel="icon"]').forEach(function (el) {
+          var href = el.getAttribute("href") || "";
+          if (href.indexOf("./") === 0) el.setAttribute("href", root + href.slice(2));
+        });
+      })();
+    </script>
+  </body>
+</html>
