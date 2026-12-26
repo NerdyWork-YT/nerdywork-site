@@ -23,7 +23,8 @@ Then open `http://127.0.0.1:8080/`.
 2. Go to **Settings → Pages**.
 3. Under **Build and deployment**, set **Source** to **GitHub Actions**.
 4. Merge to `main`, or run the **Deploy GitHub Pages** workflow from the Actions tab (`workflow_dispatch`).
-5. The preview URL is `https://nerdywork-yt.github.io/nerdywork-site/`.
+5. If the first deploy ran before Pages was enabled, open the failed **Deploy GitHub Pages** run and choose **Re-run jobs**.
+6. The preview URL is `https://nerdywork-yt.github.io/nerdywork-site/`.
 
 The workflow lives at [`.github/workflows/pages.yml`](.github/workflows/pages.yml) and uses the official Pages actions: `actions/configure-pages`, `actions/upload-pages-artifact`, and `actions/deploy-pages`.
 
